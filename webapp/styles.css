@@ -19,6 +19,12 @@ body {
   color: var(--text);
 }
 
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
 .app {
   max-width: 760px;
   margin: 0 auto;

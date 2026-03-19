@@ -1,39 +1,17 @@
-const tg = window.Telegram.WebApp;
-tg.ready();
-tg.expand();
-
-const queryInput = document.getElementById("query");
-const searchBtn = document.getElementById("searchBtn");
-const chipsRoot = document.getElementById("chips");
-
-const popular = [
-  "Imagine Dragons Believer",
-  "Eminem Lose Yourself",
-  "Queen Bohemian Rhapsody",
-  "Arctic Monkeys 505",
-  "Linkin Park Numb",
-];
-
-function sendSearch(query) {
-  const clean = String(query || "").trim();
-  if (!clean) return;
-
-  tg.sendData(JSON.stringify({ action: "search", query: clean }));
-  tg.HapticFeedback.notificationOccurred("success");
+const tg = window.Telegram?.WebApp;
+if (tg) {
+  tg.ready();
+  tg.expand();
 }
 
-searchBtn.addEventListener("click", () => sendSearch(queryInput.value));
-queryInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") sendSearch(queryInput.value);
-});
+const player = document.getElementById("music-player");
 
-popular.forEach((title) => {
-  const btn = document.createElement("button");
-  btn.className = "chip";
-  btn.textContent = title;
-  btn.addEventListener("click", () => {
-    queryInput.value = title;
-    sendSearch(title);
-  });
-  chipsRoot.appendChild(btn);
-});
+window.playMusic = function playMusic() {
+  if (!player) return;
+  player.play();
+};
+
+window.pauseMusic = function pauseMusic() {
+  if (!player) return;
+  player.pause();
+};

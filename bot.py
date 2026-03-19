@@ -89,12 +89,30 @@ async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
         "Команды:\n"
         "/start - старт\n"
         "/help - помощь\n\n"
+        "/open - открыть Web App\n\n"
         "Интерфейс:\n"
         "- 🔎 Поиск трека: введи название/исполнителя\n"
         "- 🪟 Открыть плеер: отдельное окно Telegram Web App\n"
         "- 🔥 Популярное: быстрые примеры запросов"
     )
     await update.message.reply_text(text, reply_markup=make_main_keyboard())
+
+
+async def open_webapp(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    if not update.message:
+        return
+    open_markup = make_open_player_inline()
+    if not open_markup:
+        await update.message.reply_text(
+            "WEBAPP_URL не настроен.\n"
+            "Добавь WEBAPP_URL в .env (https://...) и перезапусти бота.",
+            reply_markup=make_main_keyboard(),
+        )
+        return
+    await update.message.reply_text(
+        "Нажми кнопку, чтобы открыть интерфейс:",
+        reply_markup=open_markup,
+    )
 
 
 async def handle_menu(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -380,6 +398,7 @@ def main() -> None:
 
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("help", help_command))
+    app.add_handler(CommandHandler("open", open_webapp))
     app.add_handler(CallbackQueryHandler(handle_quick_pick, pattern=r"^quick:"))
     app.add_handler(CallbackQueryHandler(handle_pick, pattern=r"^pick:"))
     app.add_handler(
